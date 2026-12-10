@@ -1,0 +1,94 @@
+
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROYAL CHESS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div class="logo">♛ ROYAL CHESS</div>
+    <div class="status" id="status">READY TO PLAY</div>
+  </header>
+
+  <main>
+    <section class="game">
+      <div class="top-player">
+        <span>🤖 Chess Bot</span>
+        <span id="bot-level">Level 5</span>
+      </div>
+
+      <div class="board-wrap">
+        <div id="board"></div>
+      </div>
+
+      <div class="bottom-player">
+        <span>👤 You</span>
+        <span id="player-color">White</span>
+      </div>
+
+      <div class="controls">
+        <button onclick="newGame()">↻ New Game</button>
+        <button onclick="undoMove()">↶ Undo</button>
+        <button onclick="flipBoard()">⇅ Flip</button>
+      </div>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h2>GAME MODE</h2>
+        <button class="mode active" onclick="setMode('bot',this)">🤖 Play vs Bot</button>
+        <button class="mode" onclick="setMode('friend',this)">👥 Two Players</button>
+        <button class="mode" onclick="setMode('puzzle',this)">🧩 Puzzle Mode</button>
+      </div>
+
+      <div class="panel">
+        <h2>BOT DIFFICULTY</h2>
+        <div class="level" id="levels"></div>
+        <p class="hint" id="level-name">Level 5 - Intermediate</p>
+      </div>
+
+      <div class="panel">
+        <h2>YOUR COLOR</h2>
+        <select id="color" onchange="newGame()">
+          <option value="w">White</option>
+          <option value="b">Black</option>
+        </select>
+      </div>
+
+      <div class="panel">
+        <h2>MOVE HISTORY</h2>
+        <div id="history">No moves yet</div>
+      </div>
+
+      <div class="panel">
+        <h2>POSITION ANALYSIS</h2>
+        <div class="evaluation">
+          <div id="eval-bar"></div>
+        </div>
+        <p id="analysis">Waiting for moves...</p>
+      </div>
+
+      <div class="panel">
+        <h2>PUZZLE</h2>
+        <p id="puzzle-text">Find the best move!</p>
+        <button onclick="loadPuzzle()">New Puzzle</button>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+
+<button class="mode" onclick="setMode('puzzle',this)">
+  🧩 Puzzle Mode
+</button>
+
+</html>
